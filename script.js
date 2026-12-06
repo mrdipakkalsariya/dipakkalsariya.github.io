@@ -5,6 +5,27 @@
 const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const canHover = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
 
+// ================================
+// THEME TOGGLE (Light / Dark)
+// ================================
+
+const themeToggle = document.getElementById("themeToggle");
+const htmlEl = document.documentElement;
+
+const savedTheme = localStorage.getItem("dipak_portfolio_theme") ||
+    (window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
+
+htmlEl.setAttribute("data-theme", savedTheme);
+
+if (themeToggle) {
+    themeToggle.addEventListener("click", () => {
+        const current = htmlEl.getAttribute("data-theme");
+        const next = current === "dark" ? "light" : "dark";
+        htmlEl.setAttribute("data-theme", next);
+        localStorage.setItem("dipak_portfolio_theme", next);
+    });
+}
+
 
 // ================================
 // MOBILE MENU
@@ -130,15 +151,7 @@ if (typedEl && !prefersReducedMotion) {
 }
 
 
-// ================================
-// SKILL MARQUEE (duplicate content for a seamless loop)
-// ================================
 
-const marqueeTrack = document.getElementById("marqueeTrack");
-
-if (marqueeTrack) {
-    marqueeTrack.innerHTML += marqueeTrack.innerHTML;
-}
 
 
 // ================================
